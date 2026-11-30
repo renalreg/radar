@@ -69,12 +69,14 @@ def test_male_correctly_calculates_with_low_creat():
     )
     assert round(result.egfr_ckdepi_2009_no_eth) == 113
 
+
 # 0.7 * 88.4 = 61.88 i.e umol/L to mg/dL
 def test_female_correctly_calculates_with_threshold_creat():
     result = make_result(
         61.88, date(2018, 2, 22), make_patient(48, "F"), make_observation()
     )
     assert round(result.egfr_ckdepi_2009_no_eth) == 102
+
 
 # 0.9 * 88.4 = 79.56 i.e umol/L to mg/dL
 def test_male_correctly_calculates_with_threshold_creat():
