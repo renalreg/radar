@@ -276,6 +276,10 @@ class Result(db.Model, MetaModelMixin):
             return ""
 
         years_old = months // 12
+
+        if years_old < 18:
+            return ""
+
         age_adj = 0.993**years_old
         is_female = self.patient.radar_gender == GENDER_FEMALE
         is_male = self.patient.radar_gender == GENDER_MALE
