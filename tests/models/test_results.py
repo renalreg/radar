@@ -70,17 +70,36 @@ def test_male_correctly_calculates_with_low_creat():
     assert round(result.egfr_ckdepi_2009_no_eth) == 113
 
 
-# 0.7 * 88.4 = 61.88 i.e umol/L to mg/dL
-def test_female_correctly_calculates_with_threshold_creat():
+# Following 4 test verified against https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/kidney-disease/laboratory-evaluation/estimated-gfr-calculators/previous
+
+
+# 0.69 * 88.4 = 60.996 i.e umol/L to mg/dL
+def test_female_correctly_calculates_below_threshold_creat():
     result = make_result(
-        61.88, date(2018, 2, 22), make_patient(48, "F"), make_observation()
+        60.996, date(2018, 2, 22), make_patient(48, "F"), make_observation()
     )
-    assert round(result.egfr_ckdepi_2009_no_eth) == 102
+    assert round(result.egfr_ckdepi_2009_no_eth) == 103
 
 
-# 0.9 * 88.4 = 79.56 i.e umol/L to mg/dL
-def test_male_correctly_calculates_with_threshold_creat():
+# 0.71 * 88.4 = 62.764 i.e umol/L to mg/dL
+def test_female_correctly_calculates_above_threshold_creat():
     result = make_result(
-        79.56, date(2018, 2, 22), make_patient(48, "M"), make_observation()
+        62.764, date(2018, 2, 22), make_patient(48, "F"), make_observation()
     )
     assert round(result.egfr_ckdepi_2009_no_eth) == 101
+
+
+# 0.89 * 88.4 = 78.676 i.e umol/L to mg/dL
+def test_male_correctly_calculates_below_threshold_creat():
+    result = make_result(
+        78.676, date(2018, 2, 22), make_patient(48, "M"), make_observation()
+    )
+    assert round(result.egfr_ckdepi_2009_no_eth) == 101
+
+
+# 0.91 * 88.4 = 80.444 i.e umol/L to mg/dL
+def test_male_correctly_calculates_above_threshold_creat():
+    result = make_result(
+        80.444, date(2018, 2, 22), make_patient(48, "M"), make_observation()
+    )
+    assert round(result.egfr_ckdepi_2009_no_eth) == 99
