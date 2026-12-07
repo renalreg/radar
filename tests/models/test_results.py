@@ -4,13 +4,11 @@ from unittest.mock import MagicMock
 from radar.models.results import OBSERVATION_VALUE_TYPE, Result
 
 
-def make_patient(years=48, gender="F", race="P"):
+def make_patient(years=48, gender="F"):
     patient = MagicMock()
     patient.to_age.return_value = 12 * years
     patient.radar_gender = 2 if gender == "F" else 1
     patient.radar_gender = 1 if gender == "M" else 2
-    patient.available_ethnicity = MagicMock()
-    patient.available_ethnicity.code = race
     return patient
 
 
@@ -34,67 +32,74 @@ def test_non_numeric_value_doesnt_throw_error():
     result = make_result(
         "see comments", date(2018, 2, 22), make_patient(), make_observation("phos")
     )
-    assert result.egfr_calculated == ""
+    assert result.egfr_ckdepi_2009_no_eth == ""
 
 
 def test_non_creatinine_returns_empty_string():
     result = make_result(
         10, date(2018, 2, 22), make_patient(), make_observation("phos")
     )
-    assert result.egfr_calculated == ""
+    assert result.egfr_ckdepi_2009_no_eth == ""
 
 
-def test_nonblack_female_correctly_calculates():
+def test_female_correctly_calculates():
     result = make_result(
-        285, date(2018, 2, 22), make_patient(48, "F", "A"), make_observation()
+        285, date(2018, 2, 22), make_patient(48, "F"), make_observation()
     )
-    assert round(result.egfr_calculated) == 16
+    assert round(result.egfr_ckdepi_2009_no_eth) == 16
 
 
-def test_black_female_correctly_calculates():
+def test_male_correctly_calculates():
     result = make_result(
-        285, date(2018, 2, 22), make_patient(48, "F", "M"), make_observation()
+        285, date(2018, 2, 22), make_patient(48, "M"), make_observation()
     )
-    assert round(result.egfr_calculated) == 19
+    assert round(result.egfr_ckdepi_2009_no_eth) == 22
 
 
-def test_nonblack_male_correctly_calculates():
+def test_female_correctly_calculates_with_low_creat():
     result = make_result(
-        285, date(2018, 2, 22), make_patient(48, "M", "A"), make_observation()
+        60, date(2018, 2, 22), make_patient(48, "F"), make_observation()
     )
-    assert round(result.egfr_calculated) == 22
+    assert round(result.egfr_ckdepi_2009_no_eth) == 104
 
 
-def test_black_male_correctly_calculates():
+def test_male_correctly_calculates_with_low_creat():
     result = make_result(
-        285, date(2018, 2, 22), make_patient(48, "M", "P"), make_observation()
+        60, date(2018, 2, 22), make_patient(48, "M"), make_observation()
     )
-    assert round(result.egfr_calculated) == 25
+    assert round(result.egfr_ckdepi_2009_no_eth) == 113
 
 
-def test_nonblack_female_correctly_calculates_with_low_creat():
+# Following 4 test verified against https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/kidney-disease/laboratory-evaluation/estimated-gfr-calculators/previous
+
+
+# 0.69 * 88.4 = 60.996 i.e umol/L to mg/dL
+def test_female_correctly_calculates_below_threshold_creat():
     result = make_result(
-        60, date(2018, 2, 22), make_patient(48, "F", "A"), make_observation()
+        60.996, date(2018, 2, 22), make_patient(48, "F"), make_observation()
     )
-    assert round(result.egfr_calculated) == 104
+    assert round(result.egfr_ckdepi_2009_no_eth) == 103
 
 
-def test_black_female_correctly_calculates_with_low_creat():
+# 0.71 * 88.4 = 62.764 i.e umol/L to mg/dL
+def test_female_correctly_calculates_above_threshold_creat():
     result = make_result(
-        60, date(2018, 2, 22), make_patient(48, "F", "M"), make_observation()
+        62.764, date(2018, 2, 22), make_patient(48, "F"), make_observation()
     )
-    assert round(result.egfr_calculated) == 120
+    assert round(result.egfr_ckdepi_2009_no_eth) == 101
 
 
-def test_nonblack_male_correctly_calculates_with_low_creat():
+# 0.89 * 88.4 = 78.676 i.e umol/L to mg/dL
+def test_male_correctly_calculates_below_threshold_creat():
     result = make_result(
-        60, date(2018, 2, 22), make_patient(48, "M", "A"), make_observation()
+        78.676, date(2018, 2, 22), make_patient(48, "M"), make_observation()
     )
-    assert round(result.egfr_calculated) == 113
+    assert round(result.egfr_ckdepi_2009_no_eth) == 101
 
 
-def test_black_male_correctly_calculates_with_low_creat():
+# 0.91 * 88.4 = 80.444 i.e umol/L to mg/dL
+def test_male_correctly_calculates_above_threshold_creat():
     result = make_result(
-        60, date(2018, 2, 22), make_patient(48, "M", "P"), make_observation()
+        80.444, date(2018, 2, 22), make_patient(48, "M"), make_observation()
     )
-    assert round(result.egfr_calculated) == 131
+    assert round(result.egfr_ckdepi_2009_no_eth) == 99
