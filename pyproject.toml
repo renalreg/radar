@@ -7,7 +7,7 @@ authors = ["Rupert Bedford <rupert.bedford@renalregistry.nhs.uk>"]
 license = "AGPL-3.0"
 
 [tool.poetry.dependencies]
-python = ">=3.11,<3.12" # js2py might break on 12
+python = ">=3.11,<3.12"
 alembic = ">=1.13"
 sqlalchemy = ">=2.0.55,<2.1"  # 2.1 defaults postgresql:// to psycopg 3
 celery = ">=5.4,<6"
