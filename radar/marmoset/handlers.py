@@ -1,8 +1,7 @@
 class JSHandler:
     def __init__(self, field, data):
-        context = field.registry.get_js_context()
         # TODO catch errors
-        self.f = context.eval("function f(form, path) {{ {} }}".format(data["value"]))
+        self.f = field.registry.get_js_function(data["value"])
 
     @classmethod
     def get_schema(cls):

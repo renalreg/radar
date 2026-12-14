@@ -2,7 +2,7 @@ import copy
 import json
 from importlib import resources
 
-import js2py
+import quickjs
 
 from radar.marmoset.exceptions import SchemaError
 
@@ -12,6 +12,18 @@ with (
     .open("r", encoding="utf-8") as f
 ):
     SCHEMA = json.load(f)
+
+# Form JavaScript is editable in the admin app, so cap what a script can use.
+JS_TIME_LIMIT = 1  # seconds of CPU time
+JS_MEMORY_LIMIT = 32 * 1024 * 1024  # bytes
+
+
+def _json_default(value):
+    # Parsed form data can hold dates and datetimes; send them as ISO strings.
+    if hasattr(value, "isoformat"):
+        return value.isoformat()
+
+    return str(value)
 
 
 class BaseRegistry:
@@ -144,9 +156,37 @@ class BaseRegistry:
         self.helpers.append(code)
 
     def get_js_context(self):
-        context = js2py.EvalJs()
+        context = quickjs.Context()
+        context.set_time_limit(JS_TIME_LIMIT)
+        context.set_memory_limit(JS_MEMORY_LIMIT)
 
         for helper in self.helpers:
-            context.eval(helper.decode("utf-8"))
+            if isinstance(helper, bytes):
+                helper = helper.decode("utf-8")
+
+            context.eval(helper)
 
         return context
+
+    def get_js_function(self, body):
+        """Compile a JavaScript function body into a Python callable(form, path).
+
+        quickjs only passes primitives across, so arguments go in as JSON and
+        object results come back as JSON.
+        """
+        context = self.get_js_context()
+        # The newline stops a trailing // comment in the body hiding the brace.
+        f = context.eval("(function (form, path) {\n" + body + "\n})")
+
+        def call(form, path):
+            result = f(
+                context.parse_json(json.dumps(form, default=_json_default)),
+                context.parse_json(json.dumps(path)),
+            )
+
+            if isinstance(result, quickjs.Object):
+                return json.loads(result.json())
+
+            return result
+
+        return call
