@@ -1,5 +1,4 @@
-from datetime import datetime, UTC
-
+from datetime import UTC, datetime
 
 from radar.models.groups import Group, GroupPatient, GroupUser
 from radar.models.patients import Patient

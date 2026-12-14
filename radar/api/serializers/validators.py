@@ -1,5 +1,5 @@
 import re
-from datetime import datetime, UTC
+from datetime import UTC, datetime
 
 from cornflake.fields import ValidationError
 from cornflake.utils import safe_strftime

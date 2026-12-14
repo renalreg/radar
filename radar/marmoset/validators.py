@@ -1,4 +1,5 @@
-from datetime import date, datetime, UTC
+from datetime import UTC, date, datetime
+
 from cornflake.exceptions import ValidationError
 
 

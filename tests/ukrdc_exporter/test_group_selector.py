@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, UTC
+from datetime import UTC, datetime, timedelta
 
 from radar.database import no_autoflush
 from radar.models.groups import GroupPatient

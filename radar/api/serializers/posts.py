@@ -1,4 +1,4 @@
-from datetime import datetime, UTC
+from datetime import UTC, datetime
 
 from cornflake import fields
 from cornflake.sqlalchemy_orm import ModelSerializer

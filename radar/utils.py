@@ -1,10 +1,9 @@
 import collections.abc
-from datetime import date, datetime, timedelta, UTC
+from datetime import UTC, date, datetime, timedelta
 from functools import partial
 from random import SystemRandom
 
 import inflection
-
 from cornflake.exceptions import SkipField
 from dateutil.relativedelta import relativedelta
 from sqlalchemy import and_
