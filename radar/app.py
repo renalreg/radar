@@ -1,6 +1,6 @@
 import os
 
-from celery import Celery
+from celery import Celery, Task
 from flask import Flask
 
 from radar.config import check_config
@@ -40,26 +40,17 @@ class Radar(Flask):
         check_config(self.config)
 
     def setup_celery(self):
-        celery = Celery()
-
-        broker_url = self.config.get("CELERY_BROKER_URL")
-
-        if broker_url is not None:
-            celery.conf.BROKER_URL = broker_url
-
-        celery.conf.update(self.config)
-
-        TaskBase = celery.Task
-
         app = self
 
-        class ContextTask(TaskBase):
-            abstract = True
-
+        class ContextTask(Task):
             def __call__(self, *args, **kwargs):
                 with app.app_context():
-                    return TaskBase.__call__(self, *args, **kwargs)
+                    return super().__call__(*args, **kwargs)
 
-        celery.Task = ContextTask
+        celery = Celery(task_cls=ContextTask)
+
+        # Only CELERY_-prefixed keys are read, as Celery's lowercase settings:
+        # CELERY_BROKER_URL -> broker_url, CELERY_RESULT_BACKEND -> result_backend.
+        celery.config_from_object(self.config, namespace="CELERY")
 
         return celery
