@@ -1,6 +1,5 @@
-from datetime import datetime
+from datetime import datetime, UTC
 
-import pytz
 
 from radar.models.groups import Group, GroupPatient, GroupUser
 from radar.models.patients import Patient
@@ -21,7 +20,7 @@ def make_patient(groups=None):
         group_patient = GroupPatient()
         group_patient.group = group
         group_patient.patient = patient
-        group_patient.from_date = datetime(2000, 1, 1, tzinfo=pytz.UTC)
+        group_patient.from_date = datetime(2000, 1, 1, tzinfo=UTC)
 
     return patient
 

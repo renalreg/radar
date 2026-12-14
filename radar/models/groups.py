@@ -1,8 +1,7 @@
 import enum
-from datetime import datetime
+from datetime import datetime, UTC
 from typing import TYPE_CHECKING
 
-import pytz
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
@@ -208,7 +207,7 @@ class GroupPatient(db.Model, MetaModelMixin):
     def current(self):
         """Returns true if today's date is between the from and to date."""
 
-        now = datetime.now(pytz.UTC)
+        now = datetime.now(UTC)
         return self.from_date <= now and (self.to_date is None or self.to_date >= now)
 
     @current.expression

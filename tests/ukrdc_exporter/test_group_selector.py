@@ -1,6 +1,4 @@
-from datetime import datetime, timedelta
-
-import pytz
+from datetime import datetime, timedelta, UTC
 
 from radar.database import no_autoflush
 from radar.models.groups import GroupPatient
@@ -12,7 +10,7 @@ B = 2
 
 @no_autoflush
 def run(a_x, a_y, b_x, b_y):
-    now = datetime(2000, 1, 1, tzinfo=pytz.UTC)
+    now = datetime(2000, 1, 1, tzinfo=UTC)
 
     membership_a = GroupPatient()
     membership_a.id = A

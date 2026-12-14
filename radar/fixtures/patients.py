@@ -1,7 +1,6 @@
 import random
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, UTC
 
-import pytz
 from sqlalchemy import desc
 
 from radar.database import no_autoflush
@@ -271,7 +270,7 @@ def create_patients(n, data=True):
         add(patient)
 
         recruited_date = random_datetime(
-            datetime(2008, 1, 1, tzinfo=pytz.UTC), datetime.now(tz=pytz.UTC)
+            datetime(2008, 1, 1, tzinfo=UTC), datetime.now(tz=UTC)
         )
 
         cohort_group = random.choice(cohort_groups)
@@ -281,7 +280,7 @@ def create_patients(n, data=True):
         cohort_group_patient.group = cohort_group
         cohort_group_patient.patient = patient
         cohort_group_patient.from_date = random_datetime(
-            recruited_date, datetime.now(tz=pytz.UTC)
+            recruited_date, datetime.now(tz=UTC)
         )
         cohort_group_patient.created_group = system_group
         add(cohort_group_patient)
@@ -307,7 +306,7 @@ def create_patients(n, data=True):
             hospital_group_patient.group = hospital_group
             hospital_group_patient.patient = patient
             hospital_group_patient.from_date = random_datetime(
-                recruited_date, datetime.now(tz=pytz.UTC)
+                recruited_date, datetime.now(tz=UTC)
             )
             hospital_group_patient.created_group = system_group
             add(hospital_group_patient)

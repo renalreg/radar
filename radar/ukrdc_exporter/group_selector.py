@@ -1,6 +1,4 @@
-from datetime import datetime
-
-import pytz
+from datetime import datetime, UTC
 
 
 class GroupSelector:
@@ -10,7 +8,7 @@ class GroupSelector:
 
     def __init__(self, now=None):
         if now is None:
-            now = datetime.now(tz=pytz.UTC)
+            now = datetime.now(tz=UTC)
 
         self.now = now
 

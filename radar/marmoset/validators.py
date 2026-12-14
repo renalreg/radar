@@ -1,6 +1,4 @@
-from datetime import date, datetime
-
-import pytz
+from datetime import date, datetime, UTC
 from cornflake.exceptions import ValidationError
 
 
@@ -97,7 +95,7 @@ class NotInFutureValidator(Validator):
 
     def __call__(self, value):
         if isinstance(value, datetime):
-            now = datetime.now(tz=pytz.UTC)
+            now = datetime.now(tz=UTC)
         else:
             now = date.today()
 

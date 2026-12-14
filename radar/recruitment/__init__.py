@@ -4,7 +4,6 @@ import logging
 import re
 from datetime import UTC, datetime
 
-import pytz
 import requests
 
 from radar.auth.sessions import current_user
@@ -349,7 +348,7 @@ class BaseRecruitmentPatient:
             group_patient.patient = patient
             group_patient.group = group
             group_patient.created_group = self.hospital_group
-            group_patient.from_date = datetime.now(pytz.UTC)
+            group_patient.from_date = datetime.now(UTC)
             group_patient.created_user = current_user
             group_patient.modified_user = current_user
             db.session.add(group_patient)

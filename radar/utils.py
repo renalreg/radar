@@ -1,10 +1,10 @@
 import collections.abc
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, UTC
 from functools import partial
 from random import SystemRandom
 
 import inflection
-import pytz
+
 from cornflake.exceptions import SkipField
 from dateutil.relativedelta import relativedelta
 from sqlalchemy import and_
@@ -14,7 +14,7 @@ SECONDS_IN_YEAR = 365 * 24 * 60 * 60
 
 def date_to_datetime(d, with_timezone=True):
     if with_timezone:
-        return datetime(year=d.year, month=d.month, day=d.day, tzinfo=pytz.utc)
+        return datetime(year=d.year, month=d.month, day=d.day, tzinfo=UTC)
     else:
         return datetime(year=d.year, month=d.month, day=d.day)
 
