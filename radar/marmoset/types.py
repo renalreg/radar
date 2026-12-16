@@ -1,6 +1,4 @@
-from datetime import date, datetime
-
-import iso8601
+from datetime import UTC, date, datetime
 
 from radar.marmoset.utils import identity
 
@@ -51,8 +49,8 @@ def parse_date(value):
         return value
     elif isinstance(value, str):
         try:
-            return iso8601.parse_date(value).date()
-        except iso8601.ParseError:
+            return datetime.fromisoformat(value).date()
+        except ValueError:
             raise ValueError("Not a date.")
     else:
         raise ValueError("Not a date.")
@@ -63,9 +61,15 @@ def parse_datetime(value):
         return value
     elif isinstance(value, str):
         try:
-            return iso8601.parse_date(value)
-        except iso8601.ParseError:
+            value = datetime.fromisoformat(value)
+        except ValueError:
             raise ValueError("Not a datetime.")
+
+        # Treat times without an offset as UTC, as iso8601 did.
+        if value.tzinfo is None:
+            value = value.replace(tzinfo=UTC)
+
+        return value
     else:
         raise ValueError("Not a datetime.")
 

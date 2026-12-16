@@ -1,6 +1,5 @@
-from datetime import datetime
+from datetime import UTC, datetime
 
-import pytz
 from cornflake import fields, serializers
 from cornflake.sqlalchemy_orm import ModelSerializer, ReferenceField
 from cornflake.validators import in_
@@ -84,7 +83,7 @@ class CreatedDateField(fields.DateTimeField):
 
         # Set the created_date to now for new records
         if instance is None:
-            return datetime.now(pytz.utc)
+            return datetime.now(UTC)
         else:
             return self.get_attribute(instance)
 
@@ -92,7 +91,7 @@ class CreatedDateField(fields.DateTimeField):
 class ModifiedDateField(fields.DateTimeField):
     def get_value(self, data):
         # Set the modified date to now
-        return datetime.now(pytz.utc)
+        return datetime.now(UTC)
 
 
 class MetaMixin(serializers.Serializer):

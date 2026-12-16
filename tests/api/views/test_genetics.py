@@ -1,9 +1,8 @@
 import itertools
 import json
-from datetime import datetime
+from datetime import UTC, datetime
 
 import pytest
-import pytz
 
 from radar.database import db
 from radar.models.genetics import Genetics
@@ -242,7 +241,7 @@ def test_update_genetics(api, username, group_type, group_code, expected):
 
     if expected == 200:
         # Check the genetics were updated
-        assert genetics.date_sent == datetime(2016, 1, 2, tzinfo=pytz.UTC)
+        assert genetics.date_sent == datetime(2016, 1, 2, tzinfo=UTC)
     else:
         # Check the genetics weren't updated
-        assert genetics.date_sent == datetime(2016, 1, 1, tzinfo=pytz.UTC)
+        assert genetics.date_sent == datetime(2016, 1, 1, tzinfo=UTC)

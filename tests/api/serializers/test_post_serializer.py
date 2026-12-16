@@ -1,7 +1,6 @@
-from datetime import datetime
+from datetime import UTC, datetime
 
 import pytest
-import pytz
 from cornflake.exceptions import ValidationError
 from freezegun import freeze_time
 
@@ -14,7 +13,7 @@ def post():
     return {
         "title": "Hello",
         "body": "<p>This is a test!</p>",
-        "published_date": datetime(2000, 1, 2, tzinfo=pytz.UTC),
+        "published_date": datetime(2000, 1, 2, tzinfo=UTC),
     }
 
 
@@ -23,7 +22,7 @@ def test_valid(post):
 
     assert obj.title == "Hello"
     assert obj.body == "<p>This is a test!</p>"
-    assert obj.published_date == datetime(2000, 1, 2, tzinfo=pytz.UTC)
+    assert obj.published_date == datetime(2000, 1, 2, tzinfo=UTC)
 
     assert obj.created_date is not None
     assert obj.modified_date is not None
@@ -55,7 +54,7 @@ def test_body_blank(post):
 def test_published_date_missing(post):
     post["published_date"] = None
     obj = valid(post)
-    assert obj.published_date == datetime(2000, 1, 2, tzinfo=pytz.UTC)
+    assert obj.published_date == datetime(2000, 1, 2, tzinfo=UTC)
 
 
 def invalid(data):

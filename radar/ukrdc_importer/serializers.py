@@ -1,6 +1,5 @@
-from datetime import datetime
+from datetime import UTC, datetime
 
-import pytz
 from cornflake import fields, serializers
 from cornflake.exceptions import ValidationError
 from cornflake.fields import empty
@@ -12,7 +11,7 @@ from radar.variants import pick
 
 def parse_sda_datetime(value):
     value = datetime.strptime("%Y-%m-%d %H:%M:%S", value)
-    value = value.replace(tzinfo=pytz.UTC)
+    value = value.replace(tzinfo=UTC)
     return value
 
 

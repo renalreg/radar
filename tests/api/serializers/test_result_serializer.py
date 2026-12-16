@@ -1,7 +1,6 @@
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 
 import pytest
-import pytz
 from cornflake.exceptions import ValidationError
 
 from radar.api.serializers.results import ResultSerializer
@@ -24,7 +23,7 @@ def make(observation, value):
         "source_type": SOURCE_TYPE_MANUAL,
         "patient": patient,
         "observation": observation,
-        "date": datetime(2016, 1, 1, tzinfo=pytz.UTC),
+        "date": datetime(2016, 1, 1, tzinfo=UTC),
         "value": value,
     }
 

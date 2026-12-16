@@ -1,7 +1,6 @@
 import re
-from datetime import datetime
+from datetime import UTC, datetime
 
-import pytz
 from cornflake.fields import ValidationError
 from cornflake.utils import safe_strftime
 from cornflake.validators import after, not_in_future
@@ -29,7 +28,7 @@ USERNAME_MAX_LENGTH = 32
 
 TRAILING_COMMA_REGEX = re.compile(r"\s*,$")
 
-DAY_ZERO = datetime(1900, 1, 1, 0, 0, 0, tzinfo=pytz.utc)
+DAY_ZERO = datetime(1900, 1, 1, 0, 0, 0, tzinfo=UTC)
 
 WHITESPACE_REGEX = re.compile(r"\s")
 LEADING_ZERO_REGEX = re.compile(r"^0+")

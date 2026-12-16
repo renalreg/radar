@@ -14,6 +14,8 @@ UKRDC_SEARCH_TIMEOUT = 60
 UKRDC_EXPORTER_URL = "http://rr-hs-test.northbristol.local:9990/importandregister"
 UKRDC_EXPORTER_STATE = "/tmp/exporter.state"
 
+# Celery: CELERY_ + any lowercase Celery setting in upper case
+# (broker_url -> CELERY_BROKER_URL). Other keys are not passed to Celery.
 CELERY_BROKER_URL = "amqp://guest@host.docker.internal//"
 CELERY_RESULT_BACKEND = "rpc://"
 CELERY_RESULT_PERSISTENT = False

@@ -1,6 +1,5 @@
-from datetime import datetime
+from datetime import UTC, datetime
 
-import pytz
 from cornflake import fields
 from cornflake.exceptions import ValidationError
 from cornflake.sqlalchemy_orm import ModelSerializer
@@ -134,7 +133,7 @@ class BaseGroupPatientSerializer(PatientMixin, MetaMixin, ModelSerializer):
             parent_group_patient.patient = patient
             parent_group_patient.group = parent_group
             parent_group_patient.created_group = group_patient.created_group
-            parent_group_patient.from_date = datetime.now(pytz.UTC)
+            parent_group_patient.from_date = datetime.now(UTC)
             parent_group_patient.created_user = group_patient.created_user
             parent_group_patient.modified_user = group_patient.modified_user
             parent_group_patient.created_date = group_patient.created_date

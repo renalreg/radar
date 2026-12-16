@@ -1,7 +1,6 @@
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 
 import pytest
-import pytz
 from cornflake import fields, serializers
 from cornflake.exceptions import ValidationError
 
@@ -33,7 +32,7 @@ def test_greater_than():
 
 
 def test_datetime():
-    run(date(2000, 1, 1), datetime(2000, 1, 2, tzinfo=pytz.utc))
+    run(date(2000, 1, 1), datetime(2000, 1, 2, tzinfo=UTC))
 
 
 def run(date_of_birth, value):
