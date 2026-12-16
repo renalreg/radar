@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.2.0](https://github.com/renalreg/radar/compare/v4.1.1...v4.2.0) (2026-12-16)
+
+
+### Features
+
+* **RD-31:** Replace outdated dependencies and remove unused ones ([ebeb9d8](https://github.com/renalreg/radar/commit/ebeb9d80811949580dca778dda68a21ddab1bed0))
+
+
+### Bug Fixes
+
+* repair existing and remove old eGFR calculations ([#114](https://github.com/renalreg/radar/issues/114)) ([6fe78b9](https://github.com/renalreg/radar/commit/6fe78b94e0816bd08f9fb23dcf296c7b9cdcd60d))
+
 ## [4.1.1](https://github.com/renalreg/radar/compare/v4.1.0...v4.1.1) (2026-10-29)
 
 
